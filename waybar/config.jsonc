@@ -109,9 +109,9 @@
     },
 
     "network": {
-        "format-wifi": "󰤨  {signalStrength}%",
+        "format-wifi": "󰖩  {signalStrength}%",
         "format-ethernet": "󰈀  {ifname}",
-        "format-disconnected": "󰤭  Off",
+        "format-disconnected": "󰖪  Off",
         "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr}",
         "on-click": "iwctl"
     },

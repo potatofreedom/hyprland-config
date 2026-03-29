@@ -1,7 +1,7 @@
 #!/bin/bash
 # ╔══════════════════════════════════════════════════╗
 # ║  Обои + автоматическая генерация цветов          ║
-# ║  swww + wallust → Waybar, Kitty, Wofi, Dunst,   ║
+# ║  awww + wallust → Waybar, Kitty, Wofi, Dunst,   ║
 # ║  Hyprland borders, cava                          ║
 # ╚══════════════════════════════════════════════════╝
 
@@ -19,7 +19,7 @@ if [ -z "$WALLPAPER" ]; then
 fi
 
 # Обои + генерация цветов параллельно
-swww img "$WALLPAPER" \
+awww img "$WALLPAPER" \
     --transition-type grow \
     --transition-pos "0.925,0.977" \
     --transition-step 90 \
