@@ -108,9 +108,9 @@
 
     "mpris": {
         // music
-        "format": "<span font_family='lucide'>\ue122</span>  {dynamic}",
+        "format": "<span font_family='lucide' size='13pt' rise='-3.25pt'>\ue122</span>  {dynamic}",
         // pause
-        "format-paused": "<span font_family='lucide'>\ue12e</span>  {dynamic}",
+        "format-paused": "<span font_family='lucide' size='13pt' rise='-3.25pt'>\ue12e</span>  {dynamic}",
         "dynamic-order": ["artist", "title"],
         "dynamic-len": 34,
         "dynamic-separator": " — ",
@@ -131,7 +131,7 @@
 
     "custom/tray-arrow": {
         // chevron-left
-        "format": "<span font_family='lucide'>\ue06e</span>",
+        "format": "<span font_family='lucide' size='13pt' rise='-3.25pt'>\ue06e</span>",
         "tooltip": false
     },
 
@@ -147,9 +147,9 @@
     },
 
     "wireplumber": {
-        "format": "<span font_family='lucide'>{icon}</span> {volume}",
+        "format": "<span font_family='lucide' size='13pt' rise='-3.25pt'>{icon}</span> {volume}",
         // volume-x
-        "format-muted": "<span font_family='lucide'>\ue1ac</span>",
+        "format-muted": "<span font_family='lucide' size='13pt' rise='-3.25pt'>\ue1ac</span>",
         // volume, volume-1, volume-2
         "format-icons": ["\ue1a9", "\ue1aa", "\ue1ab"],
         "tooltip-format": "{node_name}",
@@ -161,12 +161,12 @@
 
     "network": {
         // wifi
-        "format-wifi": "<span font_family='lucide'>\ue1ae</span>",
+        "format-wifi": "<span font_family='lucide' size='13pt' rise='-3.25pt'>\ue1ae</span>",
         // ethernet-port
-        "format-ethernet": "<span font_family='lucide'>\ue620</span>",
+        "format-ethernet": "<span font_family='lucide' size='13pt' rise='-3.25pt'>\ue620</span>",
         // wifi-off
-        "format-disconnected": "<span font_family='lucide'>\ue1af</span>",
-        "format-linked": "<span font_family='lucide'>\ue1af</span>",
+        "format-disconnected": "<span font_family='lucide' size='13pt' rise='-3.25pt'>\ue1af</span>",
+        "format-linked": "<span font_family='lucide' size='13pt' rise='-3.25pt'>\ue1af</span>",
         "tooltip-format-wifi": "{essid}  {signalStrength}%\n{ipaddr}/{cidr}",
         "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
         "tooltip-format-disconnected": "нет сети",
@@ -175,12 +175,12 @@
 
     "bluetooth": {
         // bluetooth
-        "format": "<span font_family='lucide'>\ue05c</span>",
+        "format": "<span font_family='lucide' size='13pt' rise='-3.25pt'>\ue05c</span>",
         // bluetooth-connected
-        "format-connected": "<span font_family='lucide'>\ue1b8</span>",
+        "format-connected": "<span font_family='lucide' size='13pt' rise='-3.25pt'>\ue1b8</span>",
         // bluetooth-off
-        "format-off": "<span font_family='lucide'>\ue1b9</span>",
-        "format-disabled": "<span font_family='lucide'>\ue1b9</span>",
+        "format-off": "<span font_family='lucide' size='13pt' rise='-3.25pt'>\ue1b9</span>",
+        "format-disabled": "<span font_family='lucide' size='13pt' rise='-3.25pt'>\ue1b9</span>",
         "tooltip-format": "{controller_alias}",
         "tooltip-format-connected": "{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}",
@@ -190,10 +190,10 @@
 
     "battery": {
         "states": { "warning": 30, "critical": 15 },
-        "format": "<span font_family='lucide'>{icon}</span> {capacity}",
+        "format": "<span font_family='lucide' size='13pt' rise='-3.25pt'>{icon}</span> {capacity}",
         // battery-charging
-        "format-charging": "<span font_family='lucide'>\ue054</span> {capacity}",
-        "format-plugged": "<span font_family='lucide'>\ue054</span> {capacity}",
+        "format-charging": "<span font_family='lucide' size='13pt' rise='-3.25pt'>\ue054</span> {capacity}",
+        "format-plugged": "<span font_family='lucide' size='13pt' rise='-3.25pt'>\ue054</span> {capacity}",
         // battery-warning, battery-low, battery-medium, battery-full
         "format-icons": ["\ue3ac", "\ue056", "\ue057", "\ue055"],
         "tooltip-format": "{timeTo}\n{power:0.1f} W"
@@ -201,7 +201,7 @@
 
     "custom/power": {
         // power
-        "format": "<span font_family='lucide'>\ue140</span>",
+        "format": "<span font_family='lucide' size='13pt' rise='-3.25pt'>\ue140</span>",
         "tooltip": false,
         "on-click": "wlogout"
     }
