@@ -77,9 +77,7 @@ cp "$SCRIPT_DIR/fastfetch/config.jsonc" "$HOME/.config/fastfetch/"
 cp "$SCRIPT_DIR/fastfetch/logo.txt" "$HOME/.config/fastfetch/"
 echo -e "  ${BLUE}Fastfetch${NC} config installed"
 
-# Starship
-cp "$SCRIPT_DIR/starship/starship.toml" "$HOME/.config/starship.toml"
-echo -e "  ${BLUE}Starship${NC} config installed"
+# Starship: ~/.config/starship.toml пишет theme.py из шаблона (шаг ниже), в цветах обоев
 
 # ===== Hyprland, панель, терминал, скрипты, шрифты =====
 # Эти конфиги не копируются, а линкуются из репозитория (scripts/link.sh):
@@ -144,18 +142,9 @@ if [[ $REPLY =~ ^[Yy]$ ]]; then
     sudo cp "$SCRIPT_DIR/system/iwd-main.conf" /etc/iwd/main.conf
     echo -e "  ${BLUE}iwd${NC} config installed"
 
-    # SDDM
-    sudo mkdir -p /etc/sddm.conf.d
-    sudo cp "$SCRIPT_DIR/sddm/theme.conf" /etc/sddm.conf.d/theme.conf
-    echo -e "  ${BLUE}SDDM${NC} theme config installed"
-
-    if [ -d "/usr/share/sddm/themes/sugar-candy" ]; then
-        sudo cp "$SCRIPT_DIR/sddm/sugar-candy-theme.conf" /usr/share/sddm/themes/sugar-candy/theme.conf
-        sudo mkdir -p /usr/share/sddm/themes/sugar-candy/Backgrounds
-        echo -e "  ${BLUE}Sugar Candy${NC} theme customized"
-    else
-        echo -e "  ${YELLOW}Sugar Candy theme not found, skipping customization${NC}"
-    fi
+    # SDDM: экран входа в том же виде, что и экран блокировки
+    sudo "$SCRIPT_DIR/sddm/install.sh"
+    echo -e "  ${BLUE}SDDM${NC} login theme installed"
 fi
 
 # ===== Готово =====

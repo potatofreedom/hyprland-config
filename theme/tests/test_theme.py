@@ -137,7 +137,8 @@ class Apply(unittest.TestCase):
 
     def dests(self):
         cfg = tomllib.loads((ROOT / "targets.toml").read_text())
-        return [Path(t["dest"].replace("~", str(self.home), 1)) for t in cfg["target"]]
+        return [Path(t["dest"].replace("~", str(self.home), 1)) for t in cfg["target"]
+                if not t.get("optional")]
 
     def test_apply_writes_all_targets(self):
         (self.cache / "palette.json").write_text((FIXTURES / "forest.json").read_text())
@@ -209,6 +210,100 @@ class Apply(unittest.TestCase):
         for dest in self.dests():
             with self.subTest(dest.name):
                 self.assertNotIn(odd.name, dest.read_text())
+
+    # --- shell prompt (starship): the path sits in a flag painted with the accent ---
+
+    def prompt_config(self):
+        (self.cache / "palette.json").write_text((FIXTURES / "forest.json").read_text())
+        r = self.run_apply()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        text = (self.home / ".config/starship.toml").read_text()
+        return tomllib.loads(text), json.loads((self.cache / "tokens.json").read_text())
+
+    def test_prompt_config_is_valid_toml_on_one_line(self):
+        cfg, _ = self.prompt_config()
+        self.assertNotIn("\n", cfg["format"].strip())
+        self.assertFalse(cfg["add_newline"])
+
+    def test_prompt_path_flag_uses_the_accent(self):
+        cfg, tokens = self.prompt_config()
+        flag = cfg["directory"]["format"]
+        self.assertIn("bg:" + tokens["accent"], flag)
+        self.assertIn("fg:" + tokens["on_accent"], flag)
+
+    def test_prompt_flags_end_with_an_arrow_in_the_last_flags_colour(self):
+        cfg, _ = self.prompt_config()
+        for state in ("success_symbol", "error_symbol"):
+            self.assertIn("[\ue0b0](fg:prev_bg)", cfg["character"][state])
+
+    # --- the login screen: lives outside $HOME and may not be installed ---
+
+    def login_targets(self, folder):
+        (self.home / "t.tpl").write_text("accent={{accent}}\n")
+        targets = self.home / "targets.toml"
+        targets.write_text(
+            '[[target]]\ntemplate = "%s"\ndest = "%s/colors.conf"\n'
+            'optional = true\npicture = "%s/wallpaper.jpg"\n' % (self.home / "t.tpl", folder, folder))
+        return targets
+
+    def blur_stub(self):
+        """A PATH with a failing wallust and an ffmpeg that writes its
+        arguments into the output file (the last argument)."""
+        bin_dir = self.home / "bin"
+        bin_dir.mkdir()
+        (bin_dir / "wallust").write_text("#!/bin/sh\nexit 1\n")
+        (bin_dir / "ffmpeg").write_text(
+            f"#!{sys.executable}\nimport sys\n"
+            "if sys.argv[-1] == '-': sys.exit(1)\n"
+            "open(sys.argv[-1], 'w').write(' '.join(sys.argv[1:]))\n")
+        for f in bin_dir.iterdir():
+            f.chmod(0o755)
+        (self.home / "wall.png").write_bytes(b"the picture")
+        return bin_dir
+
+    def test_optional_target_is_skipped_quietly_when_not_installed(self):
+        folder = self.home / "var" / "login"
+        r = self.run_apply(targets=self.login_targets(folder))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertFalse(folder.exists())
+        self.assertEqual(r.stderr, "")
+
+    def test_optional_target_is_written_when_installed(self):
+        folder = self.home / "var" / "login"
+        folder.mkdir(parents=True)
+        r = self.run_apply(targets=self.login_targets(folder))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertRegex((folder / "colors.conf").read_text(), r"^accent=#[0-9a-f]{6}$")
+
+    def test_login_screen_gets_a_blurred_copy_of_the_wallpaper(self):
+        folder = self.home / "var" / "login"
+        folder.mkdir(parents=True)
+        r = self.run_apply("--image", str(self.home / "wall.png"),
+                           targets=self.login_targets(folder), path=self.blur_stub())
+        self.assertEqual(r.returncode, 0, r.stderr)
+        args = (folder / "wallpaper.jpg").read_text()
+        self.assertIn("gblur", args)
+        self.assertIn(str(self.home / "wall.png"), args)
+        self.assertEqual(sorted(f.name for f in folder.iterdir()), ["colors.conf", "wallpaper.jpg"])
+
+    def test_picture_is_copied_as_is_without_ffmpeg(self):
+        folder = self.home / "var" / "login"
+        folder.mkdir(parents=True)
+        path = self.blur_stub()
+        (path / "ffmpeg").unlink()
+        r = self.run_apply("--image", str(self.home / "wall.png"),
+                           targets=self.login_targets(folder), path=path)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual((folder / "wallpaper.jpg").read_bytes(), b"the picture")
+
+    def test_picture_is_not_remade_when_only_colours_are_reapplied(self):
+        folder = self.home / "var" / "login"
+        folder.mkdir(parents=True)
+        (folder / "wallpaper.jpg").write_text("old")
+        (self.cache / "wallpaper").write_text(str(self.home / "wall.png") + "\n")
+        r = self.run_apply(targets=self.login_targets(folder), path=self.blur_stub())
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual((folder / "wallpaper.jpg").read_text(), "old")
 
     def test_extractor_uses_the_fast_backend(self):
         # "resized" needs over two minutes for an 8K 16-bit PNG, "thumb" three seconds

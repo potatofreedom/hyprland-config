@@ -7,12 +7,15 @@ fail=0; check() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1"; fail=1
 
 mkdir -p "$H/.config/kitty"; echo "mine" > "$H/.config/kitty/kitty.conf"
 mkdir -p "$H/.config/dunst"; echo "mine-dunst" > "$H/.config/dunst/dunstrc"
+echo "mine-prompt" > "$H/.config/starship.toml"
 
 "$REPO/scripts/link.sh" --home "$H" >/dev/null 2>&1
 check "exits 0"                       '[ $? -eq 0 ]'
 check "kitty.conf is a link to repo"  '[ "$(readlink "$H/.config/kitty/kitty.conf")" = "$REPO/kitty/kitty.conf" ]'
 check "old kitty.conf kept in backup" 'grep -qx mine "$H"/.config-backup-*/.config/kitty/kitty.conf'
 check "old dunstrc kept before colours overwrite it" 'grep -qx mine-dunst "$H"/.config-backup-*/.config/dunst/dunstrc'
+check "old starship.toml kept before colours overwrite it" 'grep -qx mine-prompt "$H"/.config-backup-*/.config/starship.toml'
+check "prompt is generated"           'grep -q "^\[directory\]" "$H/.config/starship.toml"'
 check "hyprland.lua linked"           '[ "$(readlink "$H/.config/hypr/hyprland.lua")" = "$REPO/hypr/hyprland.lua" ]'
 check "every conf module linked"      '[ "$(ls "$REPO"/hypr/conf/*.lua | wc -l)" -eq "$(find "$H/.config/hypr/conf" -type l | wc -l)" ]'
 check "every linked script can be run"  '[ -z "$(find -L "$H/.local/bin" -type f ! -perm -u+x)" ]'

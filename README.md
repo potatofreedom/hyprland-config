@@ -24,8 +24,8 @@ Same desktop, other wallpaper. Nothing was edited by hand, I only pressed `Super
 - **Hyprlock** — lock screen: blurred wallpaper, big clock
 - **Hypridle** — idle daemon (all timeouts are off, I don't want the laptop to sleep)
 - **cava** — audio visualizer (Super+Shift+A)
-- **Fish** + starship prompt, fastfetch
-- **SDDM Sugar Candy** — login screen theme
+- **Fish** + starship prompt (the path sits in a flag painted with the wallpaper accent), fastfetch
+- **SDDM** — login screen that looks like the lock screen and follows the wallpaper too (`sudo sddm/install.sh`)
 - **awww** — wallpapers with a transition
 
 ## How the colours work
@@ -52,6 +52,10 @@ How loud the neon is (window glow, text glow in the bar, saturation of terminal 
 number: `neon` in `theme/targets.toml`, from 0 to 1.
 
 To colour one more program, add a template and three lines to `theme/targets.toml`.
+
+The login screen runs before you log in, as another user, so it can't look into your home folder.
+`sudo sddm/install.sh` puts the theme into the system and makes one folder, `/var/lib/glass-login`,
+where `theme.py` drops the colours and a blurred copy of the wallpaper. `--remove` puts the old theme back.
 
 ## Install
 

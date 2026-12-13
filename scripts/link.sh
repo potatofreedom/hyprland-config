@@ -102,6 +102,12 @@ if [ "$DRY" = 0 ] && [ ! -f "$TARGET/.config/waybar/colors.css" ]; then
         cp -p "$TARGET/.config/dunst/dunstrc" "$BACKUP/.config/dunst/dunstrc"
         echo "backed up   ~/.config/dunst/dunstrc"
     fi
+    # то же с приглашением терминала
+    if [ -f "$TARGET/.config/starship.toml" ]; then
+        mkdir -p "$BACKUP/.config"
+        cp -p "$TARGET/.config/starship.toml" "$BACKUP/.config/starship.toml"
+        echo "backed up   ~/.config/starship.toml"
+    fi
     HOME="$TARGET" "$REPO/theme/theme.py" apply --no-reload && echo "generated   colours"
 fi
 

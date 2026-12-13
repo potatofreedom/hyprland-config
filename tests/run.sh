@@ -14,10 +14,19 @@ echo "== link.sh"
 tests/link_test.sh | grep -v '^ok'
 [ "${PIPESTATUS[0]}" -eq 0 ] || fail=1
 
+echo "== экран входа"
+tests/sddm_test.sh | grep -v '^ok'
+[ "${PIPESTATUS[0]}" -eq 0 ] || fail=1
+
 echo "== старый синтаксис hyprctl dispatch"
 # в Lua-сессии `hyprctl dispatch exit` и подобное — ошибка; нужна форма hl.dsp.*
 old=$(grep -rnE "hyprctl dispatch [a-z]" hypr waybar wlogout scripts kitty wofi 2>/dev/null | grep -v "hl\\.dsp")
 [ -z "$old" ] || { echo "$old"; fail=1; }
+
+echo "== значки записаны кодами"
+# сырые символы из приватной области Unicode не видны в редакторе и на GitHub — только \\uXXXX
+raw=$(grep -rlP '[\x{e000}-\x{f8ff}]' theme/templates sddm/glass waybar/config.jsonc 2>/dev/null)
+[ -z "$raw" ] || { echo "$raw"; fail=1; }
 
 echo "== hyprland"
 if command -v Hyprland >/dev/null; then

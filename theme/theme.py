@@ -238,6 +238,29 @@ def _sample(image):
     return palette
 
 
+def _picture(wallpaper, dest):
+    """A blurred 1080p copy of the wallpaper for a program that can't read
+    $HOME (the login screen runs as its own user)."""
+    tmp = dest.with_name("tmp-" + dest.name)   # same extension: ffmpeg picks the format by it
+    try:
+        if shutil.which("ffmpeg"):
+            try:
+                subprocess.run(
+                    ["ffmpeg", "-v", "error", "-y", "-i", wallpaper, "-frames:v", "1", "-vf",
+                     "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
+                     "gblur=sigma=24", "-q:v", "3", str(tmp)],
+                    check=True, timeout=30, capture_output=True)
+                tmp.replace(dest)
+                return
+            except subprocess.SubprocessError:
+                pass
+        shutil.copyfile(wallpaper, tmp)
+        tmp.replace(dest)
+    except OSError as err:
+        tmp.unlink(missing_ok=True)
+        _warn(f"{dest}: {err}")
+
+
 def apply(image=None, reload=True):
     home = Path.home()
     cache = home / ".cache" / "theme"
@@ -285,6 +308,8 @@ def apply(image=None, reload=True):
         if not template.is_absolute():
             template = HERE / "templates" / template
         dest = Path(target["dest"].replace("~", str(home), 1))
+        if target.get("optional") and not dest.parent.is_dir():
+            continue    # that program isn't set up on this machine
         try:
             text = render(template.read_text(), values)
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -294,6 +319,10 @@ def apply(image=None, reload=True):
         except (OSError, KeyError, ValueError) as err:
             _warn(f"{target['template']}: {err}")
             continue
+        if target.get("picture") and wallpaper:
+            picture = Path(target["picture"].replace("~", str(home), 1))
+            if image or not picture.exists():
+                _picture(wallpaper, picture)
         if reload and target.get("reload"):
             try:
                 subprocess.run(target["reload"], shell=True, timeout=5,

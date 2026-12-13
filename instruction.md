@@ -37,8 +37,6 @@ hyprland-config/
 ├── fastfetch/
 │   ├── config.jsonc        # Системная информация
 │   └── logo.txt            # ASCII-лого
-├── starship/
-│   └── starship.toml       # Prompt для терминала
 ├── scripts/
 │   ├── link.sh             # Раскладывает конфиги симлинками
 │   ├── wallpaper.sh        # Обои с анимацией + перекраска всего
@@ -47,7 +45,8 @@ hyprland-config/
 │   └── colorpicker.sh      # Пипетка цвета
 ├── sddm/
 │   ├── theme.conf          # Конфиг SDDM
-│   └── sugar-candy-theme.conf  # Тема Sugar Candy
+│   ├── install.sh          # Ставит тему экрана входа (нужен sudo)
+│   └── glass/              # Тема экрана входа: как экран блокировки
 └── system/
     ├── nvidia.conf         # NVIDIA modprobe
     ├── nvidia.hook         # Pacman hook для NVIDIA
@@ -275,7 +274,7 @@ sudo pacman -S \
 # AUR пакеты
 yay -S \
   hyprpicker awww wallust wlogout \
-  sddm-git sddm-sugar-candy-git \
+  sddm-git \
   hyprlock hypridle \
   bibata-cursor-theme \
   visual-studio-code-bin
@@ -400,7 +399,7 @@ yay -S wallust catppuccin-gtk-theme-mocha kvantum-theme-catppuccin-git
 2. **Анимированные обои** — через awww можно ставить GIF/видео
 3. **Waybar с динамическими цветами** — панель будет менять палитру под обои
 4. **cava** — настроим градиент под цвета системы
-5. **SDDM тема** — уже настроена Sugar Candy с blur и пастельными цветами
+5. **SDDM тема** — своя, в виде экрана блокировки, цвета и картинка меняются вместе с обоями
 6. **Hyprlock** — уже настроен кастомный lock screen с часами, датой и blur
 7. **GTK/Qt темы** — единый стиль Catppuccin для всех приложений
 8. **Курсор Bibata** — полная настройка размера и темы
