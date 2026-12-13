@@ -1,7 +1,9 @@
 [general]
 framerate = 60
-bars = 30
-bar_width = 3
+# 0 = столько полос, сколько влезает в окно
+# (с фиксированным числом cava 1.0 не стартует в узком окне)
+bars = 0
+bar_width = 2
 bar_spacing = 1
 
 [input]
@@ -12,14 +14,8 @@ source = auto
 method = ncurses
 
 [color]
-gradient = 1
-gradient_count = 6
-gradient_color_1 = '#f5c2e7'
-gradient_color_2 = '#cba6f7'
-gradient_color_3 = '#89b4fa'
-gradient_color_4 = '#74c7ec'
-gradient_color_5 = '#94e2d5'
-gradient_color_6 = '#a6e3a1'
+# цвета из обоев: ~/.config/cava/themes/wallpaper пишет theme.py
+theme = 'wallpaper'
 
 [smoothing]
 noise_reduction = 77
