@@ -1,0 +1,42 @@
+# Сила неона: 0 = выключен, 1 = на всю.
+# Влияет на свечение текста и окна и на насыщенность цветов в терминале.
+neon = 0.5
+
+# шаблон (из theme/templates) -> куда писать -> как программа его перечитывает
+[[target]]
+template = "hypr-colors.lua"
+dest = "~/.config/hypr/colors.lua"
+reload = "hyprctl reload"
+
+[[target]]
+template = "hyprlock-colors.conf"
+dest = "~/.config/hypr/colors.conf"
+
+[[target]]
+template = "waybar.css"
+dest = "~/.config/waybar/colors.css"
+
+[[target]]
+template = "brand.svg"
+dest = "~/.config/waybar/brand.svg"
+reload = "pkill -USR2 -x waybar"
+
+[[target]]
+template = "kitty.conf"
+dest = "~/.config/kitty/colors.conf"
+reload = "pkill -USR1 -x kitty"
+
+[[target]]
+template = "cava"
+dest = "~/.config/cava/themes/wallpaper"
+reload = "pkill -USR2 -x cava"
+
+# dunst и wofi — пока не переехал на swaync и rofi
+[[target]]
+template = "dunstrc"
+dest = "~/.config/dunst/dunstrc"
+reload = "dunstctl reload"
+
+[[target]]
+template = "wofi.css"
+dest = "~/.config/wofi/style-dynamic.css"
