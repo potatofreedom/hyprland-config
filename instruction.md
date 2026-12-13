@@ -9,12 +9,19 @@
 hyprland-config/
 ├── install.sh              # Скрипт установки всех конфигов
 ├── hypr/
-│   ├── hyprland.conf       # Основной конфиг Hyprland
-│   ├── env.conf            # Переменные окружения (NVIDIA/Wayland)
+│   ├── hyprland.lua        # Основной конфиг Hyprland (подключает conf/)
+│   ├── conf/               # Клавиши, окружение, ввод, вид, анимации, правила, автозапуск
 │   ├── hyprlock.conf       # Lock screen
 │   └── hypridle.conf       # Автоблокировка/suspend
+├── theme/
+│   ├── theme.py            # Цвета из обоев -> все программы
+│   ├── targets.toml        # Куда писать цвета + сила неона
+│   └── templates/          # Шаблоны цветовых файлов
+├── wallust/
+│   └── wallust.toml        # Извлечение 16 цветов из картинки
+├── fonts/                  # Lucide (иконки панели), Manrope
 ├── kitty/
-│   └── kitty.conf          # Терминал + Catppuccin цвета
+│   └── kitty.conf          # Терминал
 ├── fish/
 │   └── config.fish         # Fish shell
 ├── waybar/
@@ -23,8 +30,6 @@ hyprland-config/
 ├── wofi/
 │   ├── config              # Лаунчер (Super+D)
 │   └── style.css           # Лаунчер — стили
-├── dunst/
-│   └── dunstrc             # Уведомления
 ├── cava/
 │   └── config              # Аудио-визуализатор
 ├── wlogout/
@@ -35,7 +40,9 @@ hyprland-config/
 ├── starship/
 │   └── starship.toml       # Prompt для терминала
 ├── scripts/
-│   ├── set-wallpaper.sh    # Обои с анимацией
+│   ├── link.sh             # Раскладывает конфиги симлинками
+│   ├── wallpaper.sh        # Обои с анимацией + перекраска всего
+│   ├── wofi-launcher.sh    # Лаунчер
 │   ├── screenshot.sh       # Скриншоты
 │   └── colorpicker.sh      # Пипетка цвета
 ├── sddm/
@@ -262,12 +269,12 @@ sudo pacman -S \
   bluez bluez-utils blueman \
   easyeffects \
   fastfetch \
-  libnotify jq \
+  libnotify jq python \
   xorg-xwayland xorg-xlsclients xorg-xhost xorg-xrandr
 
 # AUR пакеты
 yay -S \
-  hyprpicker swww wlogout \
+  hyprpicker awww wallust wlogout \
   sddm-git sddm-sugar-candy-git \
   hyprlock hypridle \
   bibata-cursor-theme \
@@ -373,9 +380,9 @@ exit
 ```
 
 **Мерцание экрана (NVIDIA):**  
-Добавь в `~/.config/hypr/env.conf`:
-```
-env = WLR_DRM_NO_ATOMIC,1
+Добавь в `~/.config/hypr/conf/env.lua`:
+```lua
+hl.env("WLR_DRM_NO_ATOMIC", "1")
 ```
 
 **Логи Hyprland:**
@@ -390,7 +397,7 @@ yay -S wallust catppuccin-gtk-theme-mocha kvantum-theme-catppuccin-git
 ## План кастомизации 
 
 1. **Wallust/Pywal** — автоматическая генерация цветов из обоев для Waybar, Kitty, Wofi, Dunst, Hyprland borders
-2. **Анимированные обои** — через swww можно ставить GIF/видео
+2. **Анимированные обои** — через awww можно ставить GIF/видео
 3. **Waybar с динамическими цветами** — панель будет менять палитру под обои
 4. **cava** — настроим градиент под цвета системы
 5. **SDDM тема** — уже настроена Sugar Candy с blur и пастельными цветами
