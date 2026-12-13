@@ -6,7 +6,7 @@
 }
 {
     "label" : "logout",
-    "action" : "hyprctl dispatch exit",
+    "action" : "sh -c \"hyprctl dispatch 'hl.dsp.exit()' | grep -q ok || hyprctl dispatch exit\"",
     "text" : "Logout",
     "keybind" : "e"
 }

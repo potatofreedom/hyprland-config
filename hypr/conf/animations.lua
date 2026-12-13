@@ -1,0 +1,19 @@
+hl.config({ animations = { enabled = true } })
+
+hl.curve("glide",    { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.0 } } })
+hl.curve("overshot", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.06 } } })
+hl.curve("out",      { type = "bezier", points = { { 0.3, 0 },    { 0, 1 } } })
+hl.curve("linear",   { type = "bezier", points = { { 0, 0 },      { 1, 1 } } })
+
+hl.animation({ leaf = "windows",     enabled = true, speed = 5,  bezier = "glide" })
+hl.animation({ leaf = "windowsIn",   enabled = true, speed = 5,  bezier = "overshot", style = "popin 85%" })
+hl.animation({ leaf = "windowsOut",  enabled = true, speed = 4,  bezier = "out",      style = "popin 90%" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 5,  bezier = "glide" })
+hl.animation({ leaf = "fade",        enabled = true, speed = 6,  bezier = "default" })
+hl.animation({ leaf = "border",      enabled = true, speed = 6,  bezier = "default" })
+-- градиент на рамке активного окна медленно вращается
+hl.animation({ leaf = "borderangle", enabled = true, speed = 60, bezier = "linear",   style = "loop" })
+hl.animation({ leaf = "workspaces",  enabled = true, speed = 5,  bezier = "overshot", style = "slide" })
+hl.animation({ leaf = "layers",      enabled = true, speed = 4,  bezier = "glide" })
+hl.animation({ leaf = "layersIn",    enabled = true, speed = 4,  bezier = "glide",    style = "fade" })
+hl.animation({ leaf = "layersOut",   enabled = true, speed = 3,  bezier = "out",      style = "fade" })
