@@ -18,13 +18,25 @@ local function alpha(hex, a)
     return hex .. string.format("%02x", math.floor(a * 255 + 0.5))
 end
 
+-- тот же цвет, но темнее: 1 = как есть, 0 = чёрный
+local function shade(hex, k)
+    local r, g, b = hex:match("^#(%x%x)(%x%x)(%x%x)")
+    if not r then return hex end
+    return string.format("#%02x%02x%02x",
+        math.floor(tonumber(r, 16) * k + 0.5),
+        math.floor(tonumber(g, 16) * k + 0.5),
+        math.floor(tonumber(b, 16) * k + 0.5))
+end
+
 hl.config({
     general = {
         gaps_in     = 5,
         gaps_out    = 10,
         border_size = 2,
         col = {
-            active_border   = { colors = { alpha(c.accent, 0.95), alpha(c.accent2, 0.95) }, angle = 135 },
+            -- рамка одного цвета — акцент обоев. По ней ходит полоса потемнее
+            -- (вращение задано в animations.lua), отсюда лёгкое мерцание
+            active_border   = { colors = { alpha(c.accent, 0.95), alpha(shade(c.accent, 0.55), 0.95), alpha(c.accent, 0.95) }, angle = 135 },
             inactive_border = "#ffffff17",
         },
         layout        = "dwindle",

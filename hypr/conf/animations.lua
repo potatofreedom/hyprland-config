@@ -11,7 +11,7 @@ hl.animation({ leaf = "windowsOut",  enabled = true, speed = 4,  bezier = "out",
 hl.animation({ leaf = "windowsMove", enabled = true, speed = 5,  bezier = "glide" })
 hl.animation({ leaf = "fade",        enabled = true, speed = 6,  bezier = "default" })
 hl.animation({ leaf = "border",      enabled = true, speed = 6,  bezier = "default" })
--- градиент на рамке активного окна медленно вращается
+-- тёмная полоса на рамке активного окна медленно ходит по кругу
 hl.animation({ leaf = "borderangle", enabled = true, speed = 60, bezier = "linear",   style = "loop" })
 hl.animation({ leaf = "workspaces",  enabled = true, speed = 5,  bezier = "overshot", style = "slide" })
 hl.animation({ leaf = "layers",      enabled = true, speed = 4,  bezier = "glide" })
