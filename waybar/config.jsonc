@@ -1,176 +1,208 @@
+// Иконки — глифы Lucide (fonts/lucide.ttf). Записаны как \uXXXX, потому что
+// сами символы в редакторе не видны; название иконки — в комментарии рядом.
+// Коды: https://lucide.dev/icons
 {
     "layer": "top",
     "position": "top",
-    "spacing": 4,
-    "margin-top": 6,
-    "margin-left": 8,
-    "margin-right": 8,
+    "height": 38,
+    "spacing": 0,
+    "margin-top": 8,
+    "margin-left": 12,
+    "margin-right": 12,
     "exclusive": true,
 
-    "modules-left": [
-        "hyprland/workspaces",
-        "hyprland/window"
-    ],
-    "modules-center": [
-        "clock"
-    ],
+    "modules-left": ["image#brand", "hyprland/workspaces", "hyprland/window"],
+    "modules-center": ["clock#hours", "custom/colon", "clock#minutes", "custom/date"],
     "modules-right": [
-        "group/tray-area",
-        "group/status"
+        "mpris",
+        "group/tray",
+        "hyprland/language",
+        "wireplumber",
+        "network",
+        "bluetooth",
+        "battery",
+        "custom/power"
     ],
 
-    "group/tray-area": {
-        "orientation": "horizontal",
-        "modules": [
-            "tray"
-        ]
-    },
+    // ---------- слева ----------
 
-    "group/status": {
-        "orientation": "horizontal",
-        "modules": [
-            "custom/media",
-            "hyprland/language",
-            "pulseaudio",
-            "network",
-            "bluetooth",
-            "backlight",
-            "battery",
-            "custom/power"
-        ]
+    // клеймо; перекрашивается в акцентный цвет при каждой смене обоев
+    "image#brand": {
+        // через exec, потому что "path" не раскрывает ~
+        "exec": "echo $HOME/.config/waybar/brand.svg",
+        "size": 20,
+        // обязательно: без interval waybar 0.15 перерисовывает картинку каждую
+        // миллисекунду и панель вообще не появляется. По SIGUSR2 она и так обновится.
+        "interval": 3600,
+        "tooltip": false,
+        "on-click": "~/.local/bin/wofi-launcher.sh",
+        "on-click-right": "~/.local/bin/wallpaper.sh random"
     },
 
     "hyprland/workspaces": {
         "format": "{icon}",
         "format-icons": {
-            "1": "1",
-            "2": "2",
-            "3": "3",
-            "4": "4",
-            "5": "5",
-            "6": "6",
-            "7": "7",
-            "8": "8",
-            "9": "9",
-            "10": "10",
-            "urgent": "!",
-            "active": "",
-            "default": "○"
+            "1": "一", "2": "二", "3": "三", "4": "四", "5": "五",
+            "6": "六", "7": "七", "8": "八", "9": "九", "10": "十"
         },
+        "persistent-workspaces": { "*": [1, 2, 3, 4, 5] },
         "on-click": "activate",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
         "sort-by-number": true,
-        "all-outputs": true,
-        "persistent-workspaces": {
-            "*": 3
-        }
+        "all-outputs": true
     },
 
     "hyprland/window": {
-        "format": "{}",
-        "max-length": 40,
-        "separate-outputs": true
+        "format": "{title}",
+        "max-length": 42,
+        "separate-outputs": true,
+        "rewrite": {
+            "(.*) — Mozilla Firefox": "$1",
+            "(.*) - Google Chrome": "$1",
+            "(.*) - Visual Studio Code": "$1"
+        }
     },
 
-    "clock": {
-        "format": "{:%H:%M}",
-        "format-alt": "{:%A, %d %B %Y  ·  %H:%M:%S}",
+    // ---------- центр ----------
+    // Часы — три модуля, чтобы у двоеточия был свой цвет.
+
+    "clock#hours": {
+        "format": "{:%H}",
+        "interval": 10,
         "tooltip-format": "<tt>{calendar}</tt>",
         "calendar": {
             "mode": "month",
-            "mode-mon-col": 3,
-            "weeks-pos": "right",
-            "on-scroll": 1,
             "format": {
-                "months": "<span color='#74c7ec'><b>{}</b></span>",
-                "days": "<span color='#bac2de'>{}</span>",
-                "weeks": "<span color='#45475a'>W{}</span>",
-                "weekdays": "<span color='#89b4fa'><b>{}</b></span>",
-                "today": "<span color='#f5c2e7'><b><u>{}</u></b></span>"
+                "months": "<b>{}</b>",
+                "weekdays": "<b>{}</b>",
+                "today": "<b><u>{}</u></b>"
             }
         },
         "actions": {
-            "on-click-right": "mode",
             "on-scroll-up": "shift_up",
             "on-scroll-down": "shift_down"
+        }
+    },
+
+    "custom/colon": {
+        "format": ":",
+        "tooltip": false
+    },
+
+    "clock#minutes": {
+        "format": "{:%M}",
+        "interval": 10,
+        "tooltip": false
+    },
+
+    // "ПН 14". Для "MON 14" поставить en_US.UTF-8.
+    // (капсом делает awk: %^a у date кириллицу не поднимает)
+    "custom/date": {
+        "exec": "export LC_ALL=ru_RU.UTF-8; date +'%a %d' | awk '{ print toupper($0) }'",
+        "interval": 60,
+        "tooltip": false
+    },
+
+    // ---------- справа ----------
+
+    "mpris": {
+        // music
+        "format": "<span font_family='lucide'>\ue122</span>  {dynamic}",
+        // pause
+        "format-paused": "<span font_family='lucide'>\ue12e</span>  {dynamic}",
+        "dynamic-order": ["artist", "title"],
+        "dynamic-len": 34,
+        "dynamic-separator": " — ",
+        "tooltip-format": "{player}: {artist} — {title}\n{album}",
+        "on-scroll-up": "playerctl previous",
+        "on-scroll-down": "playerctl next"
+    },
+
+    // иконки трея спрятаны за стрелкой и выезжают по наведению
+    "group/tray": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 300,
+            "transition-left-to-right": false
         },
-        "interval": 1
+        "modules": ["custom/tray-arrow", "tray"]
     },
 
-    "battery": {
-        "states": {
-            "warning": 30,
-            "critical": 15
-        },
-        "format": "{icon}  {capacity}%",
-        "format-charging": "󰂄  {capacity}%",
-        "format-plugged": "󰂎  {capacity}%",
-        "format-icons": ["󰂎", "󰁺", "󰁾", "󰂀", "󰁹"],
-        "tooltip-format": "{timeTo}\n{power}W"
-    },
-
-    "network": {
-        "format-wifi": "󰖩  {signalStrength}%",
-        "format-ethernet": "󰈀  {ifname}",
-        "format-disconnected": "󰖪  Off",
-        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr}",
-        "on-click": "iwctl"
-    },
-
-    "bluetooth": {
-        "format": "󰂯 {status}",
-        "format-connected": "󰂱 {device_alias}",
-        "format-connected-battery": "󰂱 {device_alias} {device_battery_percentage}%",
-        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
-        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
-        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-        "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
-        "on-click": "blueman-manager"
-    },
-
-    "pulseaudio": {
-        "format": "{icon}  {volume}%",
-        "format-bluetooth": "󰂰  {volume}%",
-        "format-muted": "󰝟  Muted",
-        "format-icons": {
-            "default": ["󰕿", "󰖀", "󰕾"]
-        },
-        "on-click": "pavucontrol",
-        "on-click-right": "pamixer -t",
-        "scroll-step": 5
-    },
-
-    "backlight": {
-        "format": "{icon} {percent}%",
-        "format-icons": ["󰃞", "󰃟", "󰃠"],
-        "on-scroll-up": "brightnessctl set +5%",
-        "on-scroll-down": "brightnessctl set 5%-"
+    "custom/tray-arrow": {
+        // chevron-left
+        "format": "<span font_family='lucide'>\ue06e</span>",
+        "tooltip": false
     },
 
     "tray": {
-        "icon-size": 16,
+        "icon-size": 15,
         "spacing": 8
     },
 
-    "custom/media": {
-        "format": "{icon} {}",
-        "return-type": "json",
-        "max-length": 25,
-        "format-icons": {
-            "spotify": "󰓇",
-            "default": "󰽩"
-        },
-        "escape": true,
-        "exec": "playerctl -a metadata --format '{\"text\": \"{{artist}} - {{markup_escape(title)}}\", \"tooltip\": \"{{playerName}} : {{markup_escape(title)}}\", \"alt\": \"{{status}}\", \"class\": \"{{status}}\"}' -F 2>/dev/null"
+    "hyprland/language": {
+        "format-en": "EN",
+        "format-ru": "RU",
+        "tooltip": false
     },
 
-    "hyprland/language": {
-        "format": "{short}",
-        "tooltip-format": "{long}"
+    "wireplumber": {
+        "format": "<span font_family='lucide'>{icon}</span> {volume}",
+        // volume-x
+        "format-muted": "<span font_family='lucide'>\ue1ac</span>",
+        // volume, volume-1, volume-2
+        "format-icons": ["\ue1a9", "\ue1aa", "\ue1ab"],
+        "tooltip-format": "{node_name}",
+        "scroll-step": 5,
+        "max-volume": 100,
+        "on-click": "pavucontrol",
+        "on-click-right": "pamixer -t"
+    },
+
+    "network": {
+        // wifi
+        "format-wifi": "<span font_family='lucide'>\ue1ae</span>",
+        // ethernet-port
+        "format-ethernet": "<span font_family='lucide'>\ue620</span>",
+        // wifi-off
+        "format-disconnected": "<span font_family='lucide'>\ue1af</span>",
+        "format-linked": "<span font_family='lucide'>\ue1af</span>",
+        "tooltip-format-wifi": "{essid}  {signalStrength}%\n{ipaddr}/{cidr}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
+        "tooltip-format-disconnected": "нет сети",
+        "on-click": "kitty --class float-term -e iwctl"
+    },
+
+    "bluetooth": {
+        // bluetooth
+        "format": "<span font_family='lucide'>\ue05c</span>",
+        // bluetooth-connected
+        "format-connected": "<span font_family='lucide'>\ue1b8</span>",
+        // bluetooth-off
+        "format-off": "<span font_family='lucide'>\ue1b9</span>",
+        "format-disabled": "<span font_family='lucide'>\ue1b9</span>",
+        "tooltip-format": "{controller_alias}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "tooltip-format-enumerate-connected-battery": "{device_alias}  {device_battery_percentage}%",
+        "on-click": "blueman-manager"
+    },
+
+    "battery": {
+        "states": { "warning": 30, "critical": 15 },
+        "format": "<span font_family='lucide'>{icon}</span> {capacity}",
+        // battery-charging
+        "format-charging": "<span font_family='lucide'>\ue054</span> {capacity}",
+        "format-plugged": "<span font_family='lucide'>\ue054</span> {capacity}",
+        // battery-warning, battery-low, battery-medium, battery-full
+        "format-icons": ["\ue3ac", "\ue056", "\ue057", "\ue055"],
+        "tooltip-format": "{timeTo}\n{power:0.1f} W"
     },
 
     "custom/power": {
-        "format": "󰐥",
-        "on-click": "wlogout",
-        "tooltip": false
+        // power
+        "format": "<span font_family='lucide'>\ue140</span>",
+        "tooltip": false,
+        "on-click": "wlogout"
     }
 }
