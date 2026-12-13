@@ -1,0 +1,31 @@
+#!/bin/bash
+# Все проверки разом. Запускать из любой папки.
+cd "$(dirname "$0")/.." || exit 1
+fail=0
+
+echo "== theme"
+python3 -m unittest discover -q theme/tests || fail=1
+
+echo "== waybar"
+python3 tests/waybar_test.py | grep -v '^ok'
+[ "${PIPESTATUS[0]}" -eq 0 ] || fail=1
+
+echo "== link.sh"
+tests/link_test.sh | grep -v '^ok'
+[ "${PIPESTATUS[0]}" -eq 0 ] || fail=1
+
+echo "== старый синтаксис hyprctl dispatch"
+# в Lua-сессии `hyprctl dispatch exit` и подобное — ошибка; нужна форма hl.dsp.*
+old=$(grep -rnE "hyprctl dispatch [a-z]" hypr waybar wlogout scripts kitty wofi 2>/dev/null | grep -v "hl\\.dsp")
+[ -z "$old" ] || { echo "$old"; fail=1; }
+
+echo "== hyprland"
+if command -v Hyprland >/dev/null; then
+    out=$(Hyprland --verify-config -c "$PWD/hypr/hyprland.lua" 2>&1 | sed -n '/Config parsing result/,$p')
+    echo "$out" | grep -q "config ok" || { echo "$out"; fail=1; }
+else
+    echo "Hyprland не установлен, пропускаю"
+fi
+
+[ $fail -eq 0 ] && echo "всё ок" || echo "ЕСТЬ ОШИБКИ"
+exit $fail

@@ -19,25 +19,25 @@ NC='\033[0m' # No Color
 echo -e "${PURPLE}"
 echo "  ╔══════════════════════════════════════╗"
 echo "  ║   Hyprland Config Installer          ║"
-echo "  ║   Catppuccin Mocha Pastel Theme      ║"
-echo "  ║   + Wallust dynamic colors           ║"
+echo "  ║   Glass + colors from wallpaper      ║"
 echo "  ╚══════════════════════════════════════╝"
 echo -e "${NC}"
 
 # ===== Бэкап существующих конфигов =====
 echo -e "${YELLOW}[1/7] Creating backups...${NC}"
 BACKUP_DIR="$HOME/.config-backup-$(date +%Y%m%d_%H%M%S)"
-mkdir -p "$BACKUP_DIR"
+# внутри тот же вид, что и в домашней папке: откат — одна команда cp (см. README)
+mkdir -p "$BACKUP_DIR/.config"
 
 for dir in hypr kitty fish waybar wofi dunst cava wlogout fastfetch wallust gtk-3.0 gtk-4.0 qt5ct Kvantum fontconfig; do
     if [ -d "$HOME/.config/$dir" ]; then
-        cp -r "$HOME/.config/$dir" "$BACKUP_DIR/"
+        cp -r "$HOME/.config/$dir" "$BACKUP_DIR/.config/"
         echo "  Backed up: ~/.config/$dir"
     fi
 done
 
 if [ -f "$HOME/.config/starship.toml" ]; then
-    cp "$HOME/.config/starship.toml" "$BACKUP_DIR/"
+    cp "$HOME/.config/starship.toml" "$BACKUP_DIR/.config/"
     echo "  Backed up: ~/.config/starship.toml"
 fi
 
@@ -68,42 +68,9 @@ mkdir -p "$HOME/Pictures/Screenshots"
 # ===== Копирование конфигов =====
 echo -e "${YELLOW}[3/7] Copying config files...${NC}"
 
-# Hyprland
-cp "$SCRIPT_DIR/hypr/hyprland.conf" "$HOME/.config/hypr/"
-cp "$SCRIPT_DIR/hypr/env.conf" "$HOME/.config/hypr/"
-cp "$SCRIPT_DIR/hypr/hyprlock.conf" "$HOME/.config/hypr/"
-cp "$SCRIPT_DIR/hypr/hypridle.conf" "$HOME/.config/hypr/"
-echo -e "  ${BLUE}Hyprland${NC} configs installed"
-
-# Kitty
-cp "$SCRIPT_DIR/kitty/kitty.conf" "$HOME/.config/kitty/"
-echo -e "  ${BLUE}Kitty${NC} config installed"
-
 # Fish
 cp "$SCRIPT_DIR/fish/config.fish" "$HOME/.config/fish/"
 echo -e "  ${BLUE}Fish${NC} config installed"
-
-# Waybar
-cp "$SCRIPT_DIR/waybar/config.jsonc" "$HOME/.config/waybar/"
-cp "$SCRIPT_DIR/waybar/style.css" "$HOME/.config/waybar/"
-echo -e "  ${BLUE}Waybar${NC} config installed"
-
-# Wofi
-cp "$SCRIPT_DIR/wofi/config" "$HOME/.config/wofi/"
-cp "$SCRIPT_DIR/wofi/style.css" "$HOME/.config/wofi/"
-echo -e "  ${BLUE}Wofi${NC} config installed"
-
-# Dunst
-cp "$SCRIPT_DIR/dunst/dunstrc" "$HOME/.config/dunst/"
-echo -e "  ${BLUE}Dunst${NC} config installed"
-
-# cava
-cp "$SCRIPT_DIR/cava/config" "$HOME/.config/cava/"
-echo -e "  ${BLUE}cava${NC} config installed"
-
-# wlogout
-cp "$SCRIPT_DIR/wlogout/layout" "$HOME/.config/wlogout/"
-echo -e "  ${BLUE}wlogout${NC} config installed"
 
 # Fastfetch
 cp "$SCRIPT_DIR/fastfetch/config.jsonc" "$HOME/.config/fastfetch/"
@@ -114,25 +81,13 @@ echo -e "  ${BLUE}Fastfetch${NC} config installed"
 cp "$SCRIPT_DIR/starship/starship.toml" "$HOME/.config/starship.toml"
 echo -e "  ${BLUE}Starship${NC} config installed"
 
-# ===== Wallust (динамические цвета из обоев) =====
-echo -e "${YELLOW}[4/7] Setting up wallust color generation...${NC}"
+# ===== Hyprland, панель, терминал, скрипты, шрифты =====
+# Эти конфиги не копируются, а линкуются из репозитория (scripts/link.sh):
+# правишь файл в ~/.config — правишь репозиторий. Там же генерируются цвета.
+echo -e "${YELLOW}[4/7] Linking configs + generating colors...${NC}"
 
-# Wallust config + templates
-cp "$SCRIPT_DIR/wallust/wallust.toml" "$HOME/.config/wallust/"
-cp "$SCRIPT_DIR/wallust/templates/"* "$HOME/.config/wallust/templates/"
-echo -e "  ${BLUE}Wallust${NC} config + templates installed"
-
-# Default color files (fallback до первого запуска wallust)
-if [ ! -f "$HOME/.config/waybar/colors-wallust.css" ]; then
-    cp "$SCRIPT_DIR/wallust/defaults/colors-wallust.css" "$HOME/.config/waybar/colors-wallust.css"
-fi
-if [ ! -f "$HOME/.config/hypr/colors-wallust.conf" ]; then
-    cp "$SCRIPT_DIR/wallust/defaults/colors-wallust-hyprland.conf" "$HOME/.config/hypr/colors-wallust.conf"
-fi
-if [ ! -f "$HOME/.config/kitty/colors-wallust.conf" ]; then
-    cp "$SCRIPT_DIR/wallust/defaults/colors-wallust-kitty.conf" "$HOME/.config/kitty/colors-wallust.conf"
-fi
-echo -e "  ${BLUE}Default colors${NC} (Catppuccin Mocha fallback) created"
+BACKUP_DIR="$BACKUP_DIR" "$SCRIPT_DIR/scripts/link.sh"
+echo -e "  ${BLUE}Hyprland, Waybar, Kitty, Wofi, cava, wlogout${NC} linked"
 
 # ===== Темы GTK/Qt, курсор, шрифты =====
 echo -e "${YELLOW}[5/7] Setting up GTK/Qt themes, cursor, fonts...${NC}"
@@ -161,18 +116,14 @@ echo -e "  ${BLUE}Bibata cursor${NC} default theme set"
 cp "$SCRIPT_DIR/fontconfig/fonts.conf" "$HOME/.config/fontconfig/fonts.conf"
 echo -e "  ${BLUE}Fontconfig${NC} rendering config installed"
 
-# ===== Скрипты =====
-echo -e "${YELLOW}[6/7] Installing scripts...${NC}"
+# ===== Обои =====
+echo -e "${YELLOW}[6/7] Wallpaper...${NC}"
 
-cp "$SCRIPT_DIR/scripts/set-wallpaper.sh" "$HOME/.local/bin/"
-cp "$SCRIPT_DIR/scripts/screenshot.sh" "$HOME/.local/bin/"
-cp "$SCRIPT_DIR/scripts/colorpicker.sh" "$HOME/.local/bin/"
-cp "$SCRIPT_DIR/scripts/wofi-launcher.sh" "$HOME/.local/bin/"
-chmod +x "$HOME/.local/bin/set-wallpaper.sh"
-chmod +x "$HOME/.local/bin/screenshot.sh"
-chmod +x "$HOME/.local/bin/colorpicker.sh"
-chmod +x "$HOME/.local/bin/wofi-launcher.sh"
-echo -e "  Scripts installed to ~/.local/bin/"
+if [ -n "$WAYLAND_DISPLAY" ] && pgrep -x awww-daemon > /dev/null; then
+    "$HOME/.local/bin/wallpaper.sh" restore || true
+else
+    echo "  Обои и цвета применятся при первом входе в Hyprland"
+fi
 
 # ===== Системные конфиги (требуют sudo) =====
 echo -e "${YELLOW}[7/7] System configs (requires sudo)...${NC}"
@@ -216,20 +167,20 @@ echo ""
 echo -e "  Backups: ${BLUE}$BACKUP_DIR${NC}"
 echo ""
 echo -e "  ${PURPLE}Что установлено:${NC}"
-echo "  ✓ Hyprland + env + hyprlock + hypridle"
-echo "  ✓ Waybar с динамическими цветами (wallust)"
-echo "  ✓ Kitty + Wofi + Dunst + cava (wallust)"
-echo "  ✓ Wallust (авто-цвета из обоев)"
+echo "  ✓ Hyprland (Lua) + hyprlock + hypridle"
+echo "  ✓ Waybar, Kitty, Wofi, Dunst, cava — цвета из обоев"
+echo "  ✓ Шрифты Lucide и Manrope"
 echo "  ✓ GTK/Qt темы (Catppuccin Mocha)"
 echo "  ✓ Bibata курсор + fontconfig"
 echo "  ✓ Скрипты (обои, скриншоты, пипетка)"
+echo "  Старые файлы, если были: ~/.config-backup-*"
 echo ""
 echo -e "  ${PURPLE}Доп. пакеты для тем (если ещё не установлены):${NC}"
 echo -e "  ${YELLOW}yay -S catppuccin-gtk-theme-mocha kvantum-theme-catppuccin-git wallust${NC}"
 echo ""
 echo -e "  ${PURPLE}Следующие шаги:${NC}"
 echo "  1. Положи обои в ~/Pictures/Wallpapers/"
-echo "  2. Перезагрузись или перезапусти Hyprland (Super+Shift+M)"
+echo "  2. Перезайди в Hyprland (Super+Shift+M)"
 echo "  3. Нажми Super+Shift+W для смены обоев + авто-цвета"
 echo "  4. Enjoy! 🎨"
 echo ""
