@@ -46,6 +46,14 @@ reload = "dunstctl reload"
 template = "wofi.css"
 dest = "~/.config/wofi/style-dynamic.css"
 
+# календарь под часами (calendar/popup.py); читает файлы при каждом открытии
+[[target]]
+template = "calendar.css"
+dest = "~/.config/calendar/colors.css"
+# уменьшенная копия обоев для фона, без размытия
+picture = "~/.cache/theme/wallpaper-small.jpg"
+picture_blur = 0
+
 # экран входа (SDDM). Ставится отдельно: sudo sddm/install.sh.
 # Пока не поставлен, эта цель молча пропускается.
 [[target]]

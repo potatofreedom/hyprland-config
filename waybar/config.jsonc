@@ -66,34 +66,26 @@
 
     // ---------- центр ----------
     // Часы — три модуля, чтобы у двоеточия был свой цвет.
+    // Щелчок по любому из них и по дате открывает календарь (calendar/popup.py).
 
     "clock#hours": {
         "format": "{:%H}",
         "interval": 10,
-        "tooltip-format": "<tt>{calendar}</tt>",
-        "calendar": {
-            "mode": "month",
-            "format": {
-                "months": "<b>{}</b>",
-                "weekdays": "<b>{}</b>",
-                "today": "<b><u>{}</u></b>"
-            }
-        },
-        "actions": {
-            "on-scroll-up": "shift_up",
-            "on-scroll-down": "shift_down"
-        }
+        "tooltip": false,
+        "on-click": "~/.local/bin/calendar-popup"
     },
 
     "custom/colon": {
         "format": ":",
-        "tooltip": false
+        "tooltip": false,
+        "on-click": "~/.local/bin/calendar-popup"
     },
 
     "clock#minutes": {
         "format": "{:%M}",
         "interval": 10,
-        "tooltip": false
+        "tooltip": false,
+        "on-click": "~/.local/bin/calendar-popup"
     },
 
     // "ПН 14". Для "MON 14" поставить en_US.UTF-8.
@@ -101,7 +93,8 @@
     "custom/date": {
         "exec": "export LC_ALL=ru_RU.UTF-8; date +'%a %d' | awk '{ print toupper($0) }'",
         "interval": 60,
-        "tooltip": false
+        "tooltip": false,
+        "on-click": "~/.local/bin/calendar-popup"
     },
 
     // ---------- справа ----------

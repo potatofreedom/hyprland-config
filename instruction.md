@@ -24,6 +24,7 @@ hyprland-config/
 │   └── kitty.conf          # Терминал
 ├── fish/
 │   └── config.fish         # Fish shell
+├── calendar/               # Календарь по щелчку на часы (popup.py, style.css)
 ├── waybar/
 │   ├── config.jsonc        # Панель — модули
 │   └── style.css           # Панель — стили
@@ -268,7 +269,7 @@ sudo pacman -S \
   bluez bluez-utils blueman \
   easyeffects \
   fastfetch \
-  libnotify jq python \
+  libnotify jq python python-gobject python-cairo gtk-layer-shell \
   xorg-xwayland xorg-xlsclients xorg-xhost xorg-xrandr
 
 # AUR пакеты

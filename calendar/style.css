@@ -1,0 +1,67 @@
+/* Календарь под часами. Цвета — из ~/.config/calendar/colors.css, их пишет theme.py. */
+* {
+    all: unset;
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+    color: @fg;
+}
+
+/* радиус — как RADIUS в popup.py */
+.card {
+    border-radius: 22px;
+    box-shadow: 0 10px 44px alpha(black, 0.6), 0 0 26px alpha(@accent, 0.22);
+}
+
+/* ---------- слева: время и дата, как на экране блокировки ---------- */
+.time {
+    font-family: "Manrope";
+    font-weight: 800;
+    font-size: 78px;
+    text-shadow: 0 0 22px @glow_text;
+}
+
+.date {
+    font-family: "Manrope";
+    font-weight: 600;
+    font-size: 17px;
+    color: @accent;
+    text-shadow: 0 0 10px @glow_soft;
+}
+
+/* ---------- справа: месяц ---------- */
+.month, .month * {
+    font-family: "Manrope";
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.month { padding: 4px 8px; }
+.month:hover * { color: @accent; }
+
+.nav, .nav * { font-family: "lucide"; font-size: 18px; }
+.nav { padding: 4px 8px; border-radius: 10px; }
+.nav * { color: alpha(@fg, 0.65); }
+.nav:hover { background: alpha(white, 0.08); }
+.nav:hover * { color: @accent; }
+
+.weekday {
+    font-size: 11px;
+    font-weight: 600;
+    color: alpha(@fg, 0.5);
+}
+
+.day {
+    min-width: 34px;
+    min-height: 34px;
+    border-radius: 11px;
+}
+
+.day.weekend { color: @accent; }
+.day.other { color: alpha(@fg, 0.28); }
+
+.day.today {
+    background: @accent;
+    color: @on_accent;
+    font-weight: 800;
+    box-shadow: 0 0 14px alpha(@accent, 0.65);
+}

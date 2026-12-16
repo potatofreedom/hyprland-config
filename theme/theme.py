@@ -238,17 +238,20 @@ def _sample(image):
     return palette
 
 
-def _picture(wallpaper, dest):
-    """A blurred 1080p copy of the wallpaper for a program that can't read
-    $HOME (the login screen runs as its own user)."""
+def _picture(wallpaper, dest, blur):
+    """A 1080p copy of the wallpaper. Blurred for the login screen, which runs
+    as its own user and can't read $HOME; sharp (blur = 0) for the calendar,
+    which would open slowly if it had to decode an 8K original."""
     tmp = dest.with_name("tmp-" + dest.name)   # same extension: ffmpeg picks the format by it
+    look = "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080"
+    if blur:
+        look += f",gblur=sigma={blur}"
     try:
         if shutil.which("ffmpeg"):
             try:
                 subprocess.run(
                     ["ffmpeg", "-v", "error", "-y", "-i", wallpaper, "-frames:v", "1", "-vf",
-                     "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
-                     "gblur=sigma=24", "-q:v", "3", str(tmp)],
+                     look, "-q:v", "3", str(tmp)],
                     check=True, timeout=30, capture_output=True)
                 tmp.replace(dest)
                 return
@@ -322,7 +325,7 @@ def apply(image=None, reload=True):
         if target.get("picture") and wallpaper:
             picture = Path(target["picture"].replace("~", str(home), 1))
             if image or not picture.exists():
-                _picture(wallpaper, picture)
+                _picture(wallpaper, picture, target.get("picture_blur", 24))
         if reload and target.get("reload"):
             try:
                 subprocess.run(target["reload"], shell=True, timeout=5,

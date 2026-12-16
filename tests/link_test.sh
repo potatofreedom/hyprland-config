@@ -19,6 +19,8 @@ check "prompt is generated"           'grep -q "^\[directory\]" "$H/.config/star
 check "hyprland.lua linked"           '[ "$(readlink "$H/.config/hypr/hyprland.lua")" = "$REPO/hypr/hyprland.lua" ]'
 check "every conf module linked"      '[ "$(ls "$REPO"/hypr/conf/*.lua | wc -l)" -eq "$(find "$H/.config/hypr/conf" -type l | wc -l)" ]'
 check "every linked script can be run"  '[ -z "$(find -L "$H/.local/bin" -type f ! -perm -u+x)" ]'
+check "calendar on PATH dir"          '[ -x "$H/.local/bin/calendar-popup" ]'
+check "calendar colours are generated" 'grep -q "define-color accent" "$H/.config/calendar/colors.css"'
 check "theme on PATH dir"             '[ -x "$H/.local/bin/theme" ]'
 check "fonts linked"                  '[ -e "$H/.local/share/fonts/hyprland-config/Manrope.ttf" ]'
 check "colours exist right after linking" '[ -f "$H/.config/waybar/colors.css" ] && [ -f "$H/.config/hypr/colors.lua" ] && [ -f "$H/.config/kitty/colors.conf" ]'

@@ -51,6 +51,10 @@ for name, section in cfg.items():
         # the image module does not expand "~": the picture silently never shows
         check(f"{name} path has no tilde", "~" not in section.get("path", ""))
 
+# the clock is made of several modules: a click on any of them opens the calendar
+for name in cfg.get("modules-center", []):
+    check(f"{name} opens the calendar", "calendar-popup" in cfg[name].get("on-click", ""))
+
 # icon glyphs must be \u escapes, raw private-use characters are invisible in editors
 check("no raw private-use glyphs", not re.search("[-]", text))
 

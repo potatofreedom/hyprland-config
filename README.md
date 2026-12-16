@@ -18,6 +18,7 @@ Same desktop, other wallpaper. Nothing was edited by hand, I only pressed `Super
 
 - **Hyprland** — Lua config (0.56+), blur, glow on the focused window, gradient border
 - **Waybar** — three floating islands, kanji workspaces, Lucide icons, the Brand of Sacrifice instead of a logo
+- **Calendar** — click the clock: the current wallpaper, big time and a month on frosted glass (arrows or wheel to flip, Esc to close)
 - **Kitty** — terminal, transparent background, 16 colours from the wallpaper
 - **Wofi** — app launcher with the wallpaper on the left (Super+D)
 - **Dunst** — notifications
@@ -69,7 +70,7 @@ The repo has to stay where you cloned it: Hyprland, Waybar, Kitty and the script
 from it (`scripts/link.sh`), not copied. Edit a file in `~/.config` and you edit the repo.
 Whatever was there before goes to `~/.config-backup-<date>/`.
 
-Packages: `hyprland waybar kitty wofi dunst cava hyprlock hypridle awww python ffmpeg
+Packages: `hyprland waybar kitty wofi dunst cava hyprlock hypridle awww python python-gobject python-cairo gtk-layer-shell ffmpeg
 ttf-jetbrains-mono-nerd noto-fonts-cjk` and from AUR `wallust wlogout`.
 With waybar older than 0.16 clicking a workspace in the bar does nothing (it doesn't speak
 to Lua configs yet), keys and scrolling work.

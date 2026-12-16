@@ -286,6 +286,17 @@ class Apply(unittest.TestCase):
         self.assertIn(str(self.home / "wall.png"), args)
         self.assertEqual(sorted(f.name for f in folder.iterdir()), ["colors.conf", "wallpaper.jpg"])
 
+    def test_picture_can_stay_sharp(self):
+        folder = self.home / "var" / "login"
+        folder.mkdir(parents=True)
+        targets = self.login_targets(folder)
+        targets.write_text(targets.read_text() + "picture_blur = 0\n")
+        r = self.run_apply("--image", str(self.home / "wall.png"), targets=targets, path=self.blur_stub())
+        self.assertEqual(r.returncode, 0, r.stderr)
+        args = (folder / "wallpaper.jpg").read_text()
+        self.assertIn("scale=1920", args)
+        self.assertNotIn("gblur", args)
+
     def test_picture_is_copied_as_is_without_ffmpeg(self):
         folder = self.home / "var" / "login"
         folder.mkdir(parents=True)

@@ -77,6 +77,7 @@ link wlogout/layout      .config/wlogout/layout
 
 # --- скрипты ---
 link theme/theme.py            .local/bin/theme
+link calendar/popup.py         .local/bin/calendar-popup
 link scripts/wallpaper.sh      .local/bin/wallpaper.sh
 link scripts/screenshot.sh     .local/bin/screenshot.sh
 link scripts/colorpicker.sh    .local/bin/colorpicker.sh
