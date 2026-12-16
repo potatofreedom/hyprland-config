@@ -24,13 +24,18 @@ hyprland-config/
 │   └── kitty.conf          # Терминал
 ├── fish/
 │   └── config.fish         # Fish shell
-├── calendar/               # Календарь по щелчку на часы (popup.py, style.css)
+├── popups/                 # Свои всплывающие окна (GTK)
+│   ├── launcher            # Показать или спрятать лаунчер (Super+D)
+│   ├── launcher.py         # Сам лаунчер, ждёт в памяти спрятанным
+│   ├── apps.py             # Лаунчер — поиск, счётчик запусков, избранное
+│   ├── calendar_popup.py   # Календарь по щелчку на часы
+│   └── glass.py            # Общая карточка с обоями и стеклом
 ├── waybar/
 │   ├── config.jsonc        # Панель — модули
 │   └── style.css           # Панель — стили
 ├── wofi/
-│   ├── config              # Лаунчер (Super+D)
-│   └── style.css           # Лаунчер — стили
+│   ├── config              # История буфера (Super+Shift+V)
+│   └── style.css           # История буфера — стили
 ├── cava/
 │   └── config              # Аудио-визуализатор
 ├── wlogout/
@@ -41,7 +46,6 @@ hyprland-config/
 ├── scripts/
 │   ├── link.sh             # Раскладывает конфиги симлинками
 │   ├── wallpaper.sh        # Обои с анимацией + перекраска всего
-│   ├── wofi-launcher.sh    # Лаунчер
 │   ├── screenshot.sh       # Скриншоты
 │   └── colorpicker.sh      # Пипетка цвета
 ├── sddm/
@@ -329,7 +333,7 @@ SDDM запустится, выбери **Hyprland**, введи пароль.
 | Комбинация | Действие |
 |------------|----------|
 | `Super + Enter` | Терминал (Kitty) |
-| `Super + D` | Лаунчер (Wofi) |
+| `Super + D` | Лаунчер: `Alt + 1…6` — избранное, правая кнопка — закрепить или убрать |
 | `Super + Q` | Закрыть окно |
 | `Super + F` | Fullscreen |
 | `Super + V` | Плавающее окно |

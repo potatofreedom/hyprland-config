@@ -1,0 +1,76 @@
+/* Лаунчер. Цвета — из ~/.config/popups/colors.css, их пишет theme.py. */
+* {
+    all: unset;
+    font-family: "Manrope";
+    font-weight: 600;
+    font-size: 14px;
+    color: @fg;
+}
+
+/* радиус — как RADIUS в glass.py */
+.card {
+    border-radius: 22px;
+    box-shadow: 0 10px 44px alpha(black, 0.6), 0 0 26px alpha(@accent, 0.22);
+}
+
+/* ---------- поиск ---------- */
+.search {
+    padding: 11px 16px;
+    margin-bottom: 10px;
+    border-radius: 13px;
+    background: alpha(white, 0.07);
+    border: 1px solid alpha(white, 0.08);
+}
+
+.glyph {
+    font-family: "lucide";
+    font-weight: 400;
+    font-size: 17px;
+    margin-right: 11px;
+    color: @accent;
+}
+
+entry { caret-color: @accent; font-size: 15px; }
+.hint { font-size: 15px; margin-left: 3px; color: alpha(@fg, 0.45); }
+entry selection { background: alpha(@accent, 0.4); }
+
+/* ---------- список ---------- */
+row {
+    padding: 8px 13px;
+    margin: 1px 0;
+    border-radius: 13px;
+    border: 1px solid transparent;
+}
+
+row:hover { background: alpha(white, 0.05); }
+
+row:selected {
+    background: alpha(@accent, 0.2);
+    border-color: alpha(@accent, 0.35);
+}
+
+row:selected label { color: @accent; text-shadow: 0 0 10px @glow_soft; }
+
+.nothing { margin-top: 28px; color: alpha(@fg, 0.5); }
+
+/* ---------- избранное ---------- */
+.fav {
+    padding: 11px 14px;
+    border-radius: 16px;
+    background: alpha(@bg, 0.66);
+    border: 1px solid alpha(white, 0.12);
+}
+
+.fav:hover {
+    background: alpha(@bg, 0.8);
+    border-color: alpha(@accent, 0.7);
+    box-shadow: 0 0 14px alpha(@accent, 0.35);
+}
+
+.fav:hover label { color: @accent; }
+
+.number, .fav:hover .number {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 11px;
+    color: alpha(@fg, 0.45);
+}

@@ -36,20 +36,16 @@ reload = "pkill -USR2 -x cava"
 template = "starship.toml"
 dest = "~/.config/starship.toml"
 
-# dunst и wofi — пока не переехал на swaync и rofi
+# dunst — пока не переехал на swaync
 [[target]]
 template = "dunstrc"
 dest = "~/.config/dunst/dunstrc"
 reload = "dunstctl reload"
 
+# календарь и лаунчер (popups/); читают файлы при каждом открытии
 [[target]]
-template = "wofi.css"
-dest = "~/.config/wofi/style-dynamic.css"
-
-# календарь под часами (calendar/popup.py); читает файлы при каждом открытии
-[[target]]
-template = "calendar.css"
-dest = "~/.config/calendar/colors.css"
+template = "popups.css"
+dest = "~/.config/popups/colors.css"
 # уменьшенная копия обоев для фона, без размытия
 picture = "~/.cache/theme/wallpaper-small.jpg"
 picture_blur = 0

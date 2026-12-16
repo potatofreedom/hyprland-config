@@ -2,6 +2,7 @@ hl.config({ animations = { enabled = true } })
 
 hl.curve("glide",    { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.0 } } })
 hl.curve("overshot", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.06 } } })
+hl.curve("soft",     { type = "bezier", points = { { 0.22, 1 },   { 0.36, 1 } } })
 hl.curve("out",      { type = "bezier", points = { { 0.3, 0 },    { 0, 1 } } })
 hl.curve("linear",   { type = "bezier", points = { { 0, 0 },      { 1, 1 } } })
 
@@ -15,5 +16,8 @@ hl.animation({ leaf = "border",      enabled = true, speed = 6,  bezier = "defau
 hl.animation({ leaf = "borderangle", enabled = true, speed = 60, bezier = "linear",   style = "loop" })
 hl.animation({ leaf = "workspaces",  enabled = true, speed = 5,  bezier = "overshot", style = "slide" })
 hl.animation({ leaf = "layers",      enabled = true, speed = 4,  bezier = "glide" })
-hl.animation({ leaf = "layersIn",    enabled = true, speed = 4,  bezier = "glide",    style = "fade" })
-hl.animation({ leaf = "layersOut",   enabled = true, speed = 3,  bezier = "out",      style = "fade" })
+-- лаунчер, календарь, уведомления: появляются плавно, но печатать можно сразу
+hl.animation({ leaf = "layersIn",    enabled = true, speed = 3,  bezier = "soft",     style = "fade" })
+hl.animation({ leaf = "layersOut",   enabled = true, speed = 2,  bezier = "soft",     style = "fade" })
+hl.animation({ leaf = "fadeLayersIn",  enabled = true, speed = 2,   bezier = "soft" })
+hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.5, bezier = "soft" })

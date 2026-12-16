@@ -1,13 +1,11 @@
 """Календарь: сетка месяца и листание. Окно не открывается, GTK не нужен."""
-import importlib.util
+import sys
 import unittest
 from datetime import date
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("popup", ROOT / "calendar" / "popup.py")
-popup = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(popup)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "popups"))
+import calendar_popup as popup  # noqa: E402
 
 
 class Grid(unittest.TestCase):

@@ -35,7 +35,7 @@
         // миллисекунду и панель вообще не появляется. По SIGUSR2 она и так обновится.
         "interval": 3600,
         "tooltip": false,
-        "on-click": "~/.local/bin/wofi-launcher.sh",
+        "on-click": "~/.local/bin/launcher",
         "on-click-right": "~/.local/bin/wallpaper.sh random"
     },
 
@@ -72,7 +72,7 @@
 
     // ---------- центр ----------
     // Часы — три модуля, чтобы у двоеточия был свой цвет.
-    // Щелчок по любому из них и по дате открывает календарь (calendar/popup.py).
+    // Щелчок по любому из них и по дате открывает календарь (popups/calendar_popup.py).
 
     "clock#hours": {
         "format": "{:%H}",

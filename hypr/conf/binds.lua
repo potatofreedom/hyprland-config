@@ -6,7 +6,7 @@ local bin = "~/.local/bin/"
 hl.bind(mod .. " + RETURN", exec("kitty"))
 hl.bind(mod .. " + E",      exec("thunar"))
 hl.bind(mod .. " + B",      exec("firefox"))
-hl.bind(mod .. " + D",      exec(bin .. "wofi-launcher.sh"))
+hl.bind(mod .. " + D",      exec(bin .. "launcher"))
 hl.bind(mod .. " + L",      exec("hyprlock"))
 hl.bind(mod .. " + ESCAPE", exec("wlogout"))
 

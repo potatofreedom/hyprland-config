@@ -302,7 +302,6 @@ def apply(image=None, reload=True):
         wallpaper = ""
     glow = ", ".join(str(round(c * 255)) for c in to_rgb(tokens["glow"]))
     values = dict(tokens, wallpaper=wallpaper, neon=neon,
-                  wallpaper_link=str(cache / "wallpaper.img"),
                   glow_rgba=f"rgba({glow}, {round(0.9 * neon, 2)})",
                   glow_soft_rgba=f"rgba({glow}, {round(0.45 * neon, 2)})")
 

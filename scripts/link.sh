@@ -77,11 +77,11 @@ link wlogout/layout      .config/wlogout/layout
 
 # --- скрипты ---
 link theme/theme.py            .local/bin/theme
-link calendar/popup.py         .local/bin/calendar-popup
+link popups/calendar_popup.py  .local/bin/calendar-popup
+link popups/launcher           .local/bin/launcher
 link scripts/wallpaper.sh      .local/bin/wallpaper.sh
 link scripts/screenshot.sh     .local/bin/screenshot.sh
 link scripts/colorpicker.sh    .local/bin/colorpicker.sh
-link scripts/wofi-launcher.sh  .local/bin/wofi-launcher.sh
 # старое имя: на него ещё завязана сессия, которую не перезапускали
 link scripts/wallpaper.sh      .local/bin/set-wallpaper.sh
 
@@ -109,6 +109,9 @@ if [ "$DRY" = 0 ] && [ ! -f "$TARGET/.config/waybar/colors.css" ]; then
         cp -p "$TARGET/.config/starship.toml" "$BACKUP/.config/starship.toml"
         echo "backed up   ~/.config/starship.toml"
     fi
+    HOME="$TARGET" "$REPO/theme/theme.py" apply --no-reload && echo "generated   colours"
+elif [ "$DRY" = 0 ] && [ ! -f "$TARGET/.config/popups/colors.css" ]; then
+    # обновились со старой версии, где лаунчера и календаря ещё не было
     HOME="$TARGET" "$REPO/theme/theme.py" apply --no-reload && echo "generated   colours"
 fi
 

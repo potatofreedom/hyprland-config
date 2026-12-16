@@ -19,8 +19,9 @@ check "prompt is generated"           'grep -q "^\[directory\]" "$H/.config/star
 check "hyprland.lua linked"           '[ "$(readlink "$H/.config/hypr/hyprland.lua")" = "$REPO/hypr/hyprland.lua" ]'
 check "every conf module linked"      '[ "$(ls "$REPO"/hypr/conf/*.lua | wc -l)" -eq "$(find "$H/.config/hypr/conf" -type l | wc -l)" ]'
 check "every linked script can be run"  '[ -z "$(find -L "$H/.local/bin" -type f ! -perm -u+x)" ]'
+check "launcher on PATH dir"          '[ -x "$H/.local/bin/launcher" ]'
 check "calendar on PATH dir"          '[ -x "$H/.local/bin/calendar-popup" ]'
-check "calendar colours are generated" 'grep -q "define-color accent" "$H/.config/calendar/colors.css"'
+check "calendar colours are generated" 'grep -q "define-color accent" "$H/.config/popups/colors.css"'
 check "theme on PATH dir"             '[ -x "$H/.local/bin/theme" ]'
 check "fonts linked"                  '[ -e "$H/.local/share/fonts/hyprland-config/Manrope.ttf" ]'
 check "colours exist right after linking" '[ -f "$H/.config/waybar/colors.css" ] && [ -f "$H/.config/hypr/colors.lua" ] && [ -f "$H/.config/kitty/colors.conf" ]'
@@ -30,6 +31,11 @@ before=$(find "$H" | sort | md5sum)
 out=$("$REPO/scripts/link.sh" --home "$H" 2>&1)
 check "second run changes nothing"    '[ "$before" = "$(find "$H" | sort | md5sum)" ]'
 check "second run makes no backup"    '[ "$(ls -d "$H"/.config-backup-* | wc -l)" -eq 1 ]'
+
+# обновление со старой версии: основные цвета уже есть, а этих ещё не было
+rm "$H/.config/popups/colors.css"
+"$REPO/scripts/link.sh" --home "$H" >/dev/null 2>&1
+check "colours added by an update are generated" '[ -f "$H/.config/popups/colors.css" ]'
 
 D=$(mktemp -d)
 "$REPO/scripts/link.sh" --home "$D" --dry-run >/dev/null 2>&1
@@ -48,7 +54,7 @@ rm -rf "$H3"
 # stow и ручная раскладка). Тогда файл в ~/.config и файл в репозитории — один
 # и тот же, и трогать его нельзя. Проверяем на копии репозитория.
 R2=$(mktemp -d); H2=$(mktemp -d)
-cp -r "$REPO"/{hypr,waybar,kitty,cava,wofi,wlogout,theme,scripts,fonts,wallust} "$R2/"
+cp -r "$REPO"/{hypr,waybar,kitty,cava,wofi,wlogout,popups,theme,scripts,fonts,wallust} "$R2/"
 mkdir -p "$H2/.config"; ln -s "$R2/waybar" "$H2/.config/waybar"
 "$R2/scripts/link.sh" --home "$H2" >/dev/null 2>&1
 check "repo file survives a folder symlink" '[ -f "$R2/waybar/config.jsonc" ] && [ ! -L "$R2/waybar/config.jsonc" ]'

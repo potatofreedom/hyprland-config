@@ -13,6 +13,10 @@ python3 tests/waybar_test.py | grep -v '^ok'
 echo "== календарь"
 python3 tests/calendar_test.py -q || fail=1
 
+echo "== лаунчер"
+python3 tests/launcher_test.py -q || fail=1
+tests/launcher_client_test.sh | grep -v '^ok'; [ "${PIPESTATUS[0]}" -eq 0 ] || fail=1
+
 echo "== рабочие столы"
 if command -v lua >/dev/null; then
     lua tests/desktops_test.lua . | grep -v '^ok'

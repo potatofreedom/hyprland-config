@@ -21,7 +21,8 @@ Same desktop, other wallpaper. Nothing was edited by hand, I only pressed `Super
 - **Waybar** — three floating islands, kanji workspaces, Lucide icons, the Brand of Sacrifice instead of a logo
 - **Calendar** — click the clock: the current wallpaper, big time and a month on frosted glass (arrows or wheel to flip, Esc to close)
 - **Kitty** — terminal, transparent background, 16 colours from the wallpaper
-- **Wofi** — app launcher with the wallpaper on the left (Super+D)
+- **Launcher** — Super+D: search on the left, favourites on the right over the wallpaper (`Alt+1..6` to start, right click to pin or unpin). Most used apps go first, the keyboard layout doesn't matter: `еудуп` finds Telegram. Own GTK window in `popups/`, same as the calendar; it waits hidden in memory (about 40 MB), so it opens in a frame or two
+- **Wofi** — clipboard history (Super+Shift+V)
 - **Dunst** — notifications
 - **Hyprlock** — lock screen: blurred wallpaper, big clock
 - **Hypridle** — idle daemon (all timeouts are off, I don't want the laptop to sleep)

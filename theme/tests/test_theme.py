@@ -347,7 +347,6 @@ class Apply(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         link = self.cache / "wallpaper.img"
         self.assertEqual(link.resolve(), pic.resolve())
-        self.assertIn(str(link), (self.home / ".config/wofi/style-dynamic.css").read_text())
 
     def test_neon_zero_means_no_glow(self):
         targets = self.home / "targets.toml"

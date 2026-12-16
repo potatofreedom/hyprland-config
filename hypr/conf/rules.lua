@@ -29,9 +29,9 @@ hl.window_rule({
     float = true,
 })
 
--- Wofi — лаунчер как обычное плавающее окно
+-- Wofi — история буфера обмена (SUPER+SHIFT+V)
 hl.window_rule({
-    name  = "launcher",
+    name  = "clipboard",
     match = { class = "wofi" },
     float = true,
     center = true,
@@ -75,4 +75,6 @@ hl.window_rule({ name = "glass-thunar", match = { class = "thunar" }, opacity = 
 hl.layer_rule({ name = "bar",   match = { namespace = "waybar" }, blur = true, ignore_alpha = 0.3, no_anim = true })
 hl.layer_rule({ name = "notif", match = { namespace = "notifications" }, blur = true, ignore_alpha = 0.3 })
 hl.layer_rule({ name = "logout", match = { namespace = "logout_dialog" }, blur = true, ignore_alpha = 0 })
+-- карточка стоит по центру, поэтому «popin» плавно раскрывает её на месте
+hl.layer_rule({ name = "launcher", match = { namespace = "launcher" }, animation = "popin 88%" })
 hl.layer_rule({ name = "gtk-layers", match = { namespace = "gtk-layer-shell" }, blur = true, ignore_alpha = 0 })
