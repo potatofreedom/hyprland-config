@@ -17,6 +17,7 @@ Same desktop, other wallpaper. Nothing was edited by hand, I only pressed `Super
 ## What's included
 
 - **Hyprland** — Lua config (0.56+), blur, glow on the focused window, gradient border
+- **One desktop on all screens** — plug in a second monitor and desktop 3 is 3 on both, they switch together (`hypr/conf/desktops.lua`, no plugins). Unplug it and its windows move to the laptop, plug it back and they return
 - **Waybar** — three floating islands, kanji workspaces, Lucide icons, the Brand of Sacrifice instead of a logo
 - **Calendar** — click the clock: the current wallpaper, big time and a month on frosted glass (arrows or wheel to flip, Esc to close)
 - **Kitty** — terminal, transparent background, 16 colours from the wallpaper

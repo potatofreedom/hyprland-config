@@ -65,7 +65,9 @@ window#waybar {
     color: @fg;
 }
 
-#workspaces button.active {
+/* visible — тот же стол на экране, где сейчас нет фокуса */
+#workspaces button.active,
+#workspaces button.visible {
     background: @accent;
     color: @on_accent;
     box-shadow: 0 0 12px alpha(@accent, 0.65);

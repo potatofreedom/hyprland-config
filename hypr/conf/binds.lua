@@ -45,14 +45,21 @@ for key, d in pairs({ left = { -step, 0 }, right = { step, 0 }, up = { 0, -step 
 end
 
 -- ===== Рабочие столы =====
+-- Стол общий для всех экранов, см. desktops.lua. Если тот файл сломан,
+-- остаются обычные столы Hyprland, у каждого экрана свои.
+local linked, desk = pcall(require, "conf.desktops")
+linked = linked and type(desk) == "table"
+
 for i = 1, 10 do
     local key = i % 10 -- десятый стол на клавише 0
-    hl.bind(mod .. " + " .. key,         hl.dsp.focus({ workspace = i }))
-    hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+    hl.bind(mod .. " + " .. key,
+        linked and function() desk.go(i) end or hl.dsp.focus({ workspace = i }))
+    hl.bind(mod .. " + SHIFT + " .. key,
+        linked and function() desk.send(i) end or hl.dsp.window.move({ workspace = i }))
 end
 
-hl.bind(mod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(mod .. " + mouse_down", linked and function() desk.step(1) end  or hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(mod .. " + mouse_up",   linked and function() desk.step(-1) end or hl.dsp.focus({ workspace = "e-1" }))
 
 -- ===== Мышь =====
 hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })

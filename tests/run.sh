@@ -13,6 +13,14 @@ python3 tests/waybar_test.py | grep -v '^ok'
 echo "== календарь"
 python3 tests/calendar_test.py -q || fail=1
 
+echo "== рабочие столы"
+if command -v lua >/dev/null; then
+    lua tests/desktops_test.lua . | grep -v '^ok'
+    [ "${PIPESTATUS[0]}" -eq 0 ] || fail=1
+else
+    echo "lua не установлен, пропускаю"
+fi
+
 echo "== link.sh"
 tests/link_test.sh | grep -v '^ok'
 [ "${PIPESTATUS[0]}" -eq 0 ] || fail=1
@@ -23,7 +31,7 @@ tests/sddm_test.sh | grep -v '^ok'
 
 echo "== старый синтаксис hyprctl dispatch"
 # в Lua-сессии `hyprctl dispatch exit` и подобное — ошибка; нужна форма hl.dsp.*
-old=$(grep -rnE "hyprctl dispatch [a-z]" hypr waybar wlogout scripts kitty wofi 2>/dev/null | grep -v "hl\\.dsp")
+old=$(grep -rnE "hyprctl dispatch [a-z]" hypr waybar wlogout scripts kitty wofi 2>/dev/null | grep -vE "hl\\.dsp|dispatch function")
 [ -z "$old" ] || { echo "$old"; fail=1; }
 
 echo "== значки записаны кодами"

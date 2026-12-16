@@ -39,18 +39,24 @@
         "on-click-right": "~/.local/bin/wallpaper.sh random"
     },
 
+    // Стол один на все экраны (hypr/conf/desktops.lua): 3 на ноутбуке и 13 на
+    // втором экране — это один и тот же 三. Пять первых видны всегда, это тоже
+    // задано там (persistent).
     "hyprland/workspaces": {
         "format": "{icon}",
         "format-icons": {
             "1": "一", "2": "二", "3": "三", "4": "四", "5": "五",
-            "6": "六", "7": "七", "8": "八", "9": "九", "10": "十"
+            "6": "六", "7": "七", "8": "八", "9": "九", "10": "十",
+            "11": "一", "12": "二", "13": "三", "14": "四", "15": "五",
+            "16": "六", "17": "七", "18": "八", "19": "九", "20": "十",
+            "21": "一", "22": "二", "23": "三", "24": "四", "25": "五",
+            "26": "六", "27": "七", "28": "八", "29": "九", "30": "十"
         },
-        "persistent-workspaces": { "*": [1, 2, 3, 4, 5] },
         "on-click": "activate",
-        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
-        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+        "on-scroll-up": "hyprctl dispatch 'function() desktops.step(-1) end'",
+        "on-scroll-down": "hyprctl dispatch 'function() desktops.step(1) end'",
         "sort-by-number": true,
-        "all-outputs": true
+        "all-outputs": false
     },
 
     "hyprland/window": {
