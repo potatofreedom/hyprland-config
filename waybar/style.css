@@ -28,6 +28,7 @@ window#waybar {
 }
 
 .modules-center {
+    margin: 0 8px;
     padding: 0 16px;
 }
 
@@ -118,6 +119,8 @@ window#waybar.empty #window {
 /* ---------- справа ---------- */
 
 #mpris,
+#temperature,
+#memory,
 #language,
 #wireplumber,
 #network,
@@ -140,6 +143,24 @@ window#waybar.empty #window {
 
 #mpris.paused {
     color: @muted;
+}
+
+/* черта отделяет нагрузку от остальных значков, как у музыки */
+#memory {
+    margin-right: 4px;
+    padding-right: 14px;
+    border-right: 1px solid alpha(white, 0.12);
+}
+
+#temperature.warning,
+#memory.warning {
+    color: @yellow;
+}
+
+#temperature.critical,
+#memory.critical {
+    color: @red;
+    text-shadow: 0 0 8px @red;
 }
 
 #custom-tray-arrow {

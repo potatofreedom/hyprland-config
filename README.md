@@ -18,7 +18,7 @@ Same desktop, other wallpaper. Nothing was edited by hand, I only pressed `Super
 
 - **Hyprland** — Lua config (0.56+), blur, glow on the focused window, gradient border
 - **One desktop on all screens** — plug in a second monitor and desktop 3 is 3 on both, they switch together (`hypr/conf/desktops.lua`, no plugins). Unplug it and its windows move to the laptop, plug it back and they return
-- **Waybar** — three floating islands, kanji workspaces, Lucide icons, the Brand of Sacrifice instead of a logo
+- **Waybar** — three floating islands, kanji workspaces, Lucide icons, the Brand of Sacrifice instead of a logo. CPU temperature and used memory on the right, click them for btop
 - **Calendar** — click the clock: the current wallpaper, big time and a month on frosted glass (arrows or wheel to flip, Esc to close)
 - **Kitty** — terminal, transparent background, 16 colours from the wallpaper
 - **Launcher** — Super+D: search on the left, favourites on the right over the wallpaper (`Alt+1..6` to start, right click to pin or unpin). Most used apps go first, the keyboard layout doesn't matter: `еудуп` finds Telegram. Own GTK window in `popups/`, same as the calendar; it waits hidden in memory (about 40 MB), so it opens in a frame or two
@@ -72,7 +72,7 @@ The repo has to stay where you cloned it: Hyprland, Waybar, Kitty and the script
 from it (`scripts/link.sh`), not copied. Edit a file in `~/.config` and you edit the repo.
 Whatever was there before goes to `~/.config-backup-<date>/`.
 
-Packages: `hyprland waybar kitty wofi dunst cava hyprlock hypridle awww python python-gobject python-cairo gtk-layer-shell ffmpeg
+Packages: `hyprland waybar kitty wofi dunst cava hyprlock hypridle awww python python-gobject python-cairo gtk-layer-shell ffmpeg btop
 ttf-jetbrains-mono-nerd noto-fonts-cjk` and from AUR `wallust wlogout`.
 With waybar older than 0.16 clicking a workspace in the bar does nothing (it doesn't speak
 to Lua configs yet), keys and scrolling work.

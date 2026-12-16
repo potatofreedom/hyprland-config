@@ -15,6 +15,8 @@
     "modules-center": ["clock#hours", "custom/colon", "clock#minutes", "custom/date"],
     "modules-right": [
         "mpris",
+        "temperature",
+        "memory",
         "group/tray",
         "hyprland/language",
         "wireplumber",
@@ -118,6 +120,35 @@
         "on-scroll-down": "playerctl next"
     },
 
+    // Нагрузка: температура процессора и занятая память.
+    // Щелчок по любому из них открывает btop.
+
+    "temperature": {
+        // Датчик ищется по устройству: номера hwmon меняются от загрузки к загрузке.
+        // Первый путь — Intel, второй — AMD.
+        "hwmon-path-abs": [
+            "/sys/devices/platform/coretemp.0/hwmon",
+            "/sys/devices/pci0000:00/0000:00:18.3/hwmon"
+        ],
+        "input-filename": "temp1_input",
+        "interval": 3,
+        "warning-threshold": 80,
+        "critical-threshold": 95,
+        // thermometer
+        "format": "<span font_family='lucide' size='13pt' rise='-3.25pt'>\ue186</span> {temperatureC}°",
+        "tooltip-format": "процессор: {temperatureC} °C",
+        "on-click": "kitty --class float-term -e btop"
+    },
+
+    "memory": {
+        "interval": 3,
+        "states": { "warning": 75, "critical": 90 },
+        // memory-stick
+        "format": "<span font_family='lucide' size='13pt' rise='-3.25pt'>\ue445</span> {used:0.1f}G",
+        "tooltip-format": "память: {used:0.1f} из {total:0.1f} ГБ ({percentage}%)\nподкачка: {swapUsed:0.1f} из {swapTotal:0.1f} ГБ",
+        "on-click": "kitty --class float-term -e btop"
+    },
+
     // иконки трея спрятаны за стрелкой и выезжают по наведению
     "group/tray": {
         "orientation": "inherit",
@@ -142,6 +173,8 @@
     "hyprland/language": {
         "format-en": "EN",
         "format-ru": "RU",
+        // иначе в тесноте от него остаётся многоточие
+        "min-length": 2,
         "tooltip": false
     },
 

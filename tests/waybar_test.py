@@ -39,7 +39,8 @@ for m in used:
 
 for name, section in cfg.items():
     if isinstance(section, dict) and name not in used and "/" in name + "#":
-        if name.split("#")[0] in ("clock", "battery", "network", "bluetooth", "mpris", "wireplumber", "tray", "image") \
+        if name.split("#")[0] in ("clock", "battery", "network", "bluetooth", "mpris", "wireplumber", "tray", "image",
+                                  "temperature", "memory") \
                 or "/" in name:
             check(f"{name} is placed on the bar", False)
 
@@ -54,6 +55,14 @@ for name, section in cfg.items():
 # the clock is made of several modules: a click on any of them opens the calendar
 for name in cfg.get("modules-center", []):
     check(f"{name} opens the calendar", "calendar-popup" in cfg[name].get("on-click", ""))
+
+# the load of the machine: temperature and memory
+for name in ("temperature", "memory"):
+    check(f"{name} is on the right island", name in cfg.get("modules-right", []) and name in cfg)
+# hwmon numbers change between boots, so the sensor is found by its device
+temperature = json.dumps(cfg.get("temperature", {}))
+check("temperature sensor is not tied to a hwmon number", not re.search(r"hwmon\d", temperature))
+check("temperature sensor is a CPU one", "coretemp" in temperature)
 
 # icon glyphs must be \u escapes, raw private-use characters are invisible in editors
 check("no raw private-use glyphs", not re.search("[-]", text))
