@@ -47,7 +47,7 @@ echo -e "${GREEN}  Backups saved to: $BACKUP_DIR${NC}"
 echo -e "${YELLOW}[2/7] Creating directories...${NC}"
 mkdir -p "$HOME/.config/hypr"
 mkdir -p "$HOME/.config/kitty"
-mkdir -p "$HOME/.config/fish"
+mkdir -p "$HOME/.config/fish/conf.d"
 mkdir -p "$HOME/.config/waybar"
 mkdir -p "$HOME/.config/wofi"
 mkdir -p "$HOME/.config/dunst"
@@ -70,11 +70,12 @@ echo -e "${YELLOW}[3/7] Copying config files...${NC}"
 
 # Fish
 cp "$SCRIPT_DIR/fish/config.fish" "$HOME/.config/fish/"
+cp "$SCRIPT_DIR/fish/conf.d/ff.fish" "$HOME/.config/fish/conf.d/"
 echo -e "  ${BLUE}Fish${NC} config installed"
 
 # Fastfetch
 cp "$SCRIPT_DIR/fastfetch/config.jsonc" "$HOME/.config/fastfetch/"
-cp "$SCRIPT_DIR/fastfetch/logo.txt" "$HOME/.config/fastfetch/"
+cp "$SCRIPT_DIR/fastfetch"/logo*.txt "$HOME/.config/fastfetch/"
 echo -e "  ${BLUE}Fastfetch${NC} config installed"
 
 # Starship: ~/.config/starship.toml пишет theme.py из шаблона (шаг ниже), в цветах обоев

@@ -11,7 +11,6 @@ alias cat='bat'
 alias vim='nvim'
 alias update='sudo pacman -Syu && yay -Sua'
 alias cleanup='sudo pacman -Rns (pacman -Qdtq)'
-alias ff='fastfetch'
 
 # PATH
 fish_add_path ~/.local/bin

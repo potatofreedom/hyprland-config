@@ -23,7 +23,8 @@ hyprland-config/
 ├── kitty/
 │   └── kitty.conf          # Терминал
 ├── fish/
-│   └── config.fish         # Fish shell
+│   ├── config.fish         # Fish shell
+│   └── conf.d/ff.fish      # ff: fastfetch по размеру окна
 ├── popups/                 # Свои всплывающие окна (GTK)
 │   ├── launcher            # Показать или спрятать лаунчер (Super+D)
 │   ├── launcher.py         # Сам лаунчер, ждёт в памяти спрятанным
@@ -42,7 +43,9 @@ hyprland-config/
 │   └── layout              # Экран выхода
 ├── fastfetch/
 │   ├── config.jsonc        # Системная информация
-│   └── logo.txt            # ASCII-лого
+│   ├── logo.txt            # ASCII-лого
+│   ├── logo-medium.txt     # То же для окон поуже
+│   └── logo-small.txt      # То же для совсем узких
 ├── scripts/
 │   ├── link.sh             # Раскладывает конфиги симлинками
 │   ├── wallpaper.sh        # Обои с анимацией + перекраска всего

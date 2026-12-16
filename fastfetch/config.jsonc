@@ -21,6 +21,14 @@
         }
     },
     "modules": [
+        // картинка выше текста: пустые строки опускают его к середине
+        "break",
+        "break",
+        "break",
+        "break",
+        "break",
+        "break",
+        "break",
         {
             "type": "title",
             "format": "{user-name}@{host-name}"
@@ -55,11 +63,13 @@
         },
         {
             "type": "cpu",
-            "key": "  CPU"
+            "key": "  CPU",
+            "format": "{name}"
         },
         {
             "type": "gpu",
-            "key": "  GPU"
+            "key": "  GPU",
+            "format": "{vendor} {name}"
         },
         {
             "type": "memory",

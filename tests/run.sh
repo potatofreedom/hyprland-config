@@ -17,6 +17,9 @@ echo "== лаунчер"
 python3 tests/launcher_test.py -q || fail=1
 tests/launcher_client_test.sh | grep -v '^ok'; [ "${PIPESTATUS[0]}" -eq 0 ] || fail=1
 
+echo "== ff"
+python3 tests/ff_test.py -q || fail=1
+
 echo "== рабочие столы"
 if command -v lua >/dev/null; then
     lua tests/desktops_test.lua . | grep -v '^ok'
